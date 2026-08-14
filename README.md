@@ -1,34 +1,35 @@
-# 📊 Workplace Safety & HSE Data Analytics Project (SQL)
+# 📊 مشروع تحليل بيانات السلامة والصحة المهنية (SQL)
 
-## 📌 Project Overview
-This project focuses on analyzing industrial workplace safety data, incidents, and training records using **SQL Server (T-SQL)**. The main goal is to clean unstructured health, safety, and environment (HSE) data, discover the root causes of accidents, and identify gaps in safety training to help organizations achieve a zero-accident workplace.
-
----
-
-## 🛠️ Data Quality Issues & Cleaning Process
-During the initial exploration of the raw datasets, several data quality challenges were identified and successfully resolved using advanced SQL queries:
-* **Inconsistent Text & Case Sensitivity**: Standardized columns like `Department` and `Root_Cause` (e.g., merging 'ops' with 'Operations', and combining duplicate PPE compliance records) using `CASE WHEN` and string manipulation functions (`UPPER`, `LEFT`, `SUBSTRING`).
-* **Handling Missing Data (NULLs & N/As)**: Transformed missing values and incomplete logs into a unified `'Unknown'` category to protect database integrity and ensure accurate reporting.
-* **Smart Filtering**: Handled case-insensitive values inside filters using `LOWER()` function to efficiently capture all failed safety training records.
+## 📌 نبذة عن المشروع
+يركز هذا المشروع على تحليل بيانات السلامة والصحة المهنية (HSE) في بيئة العمل الصناعية باستخدام لغة **SQL Server (T-SQL)**. الهدف الأساسي هو تنظيف البيانات الخام ومعالجة مشاكل جودتها، واستخراج الأسباب الجذرية للحوادث، وتحديد الثغرات في تدريبات السلامة لمساعدة المنشأة على اتخاذ قرارات مبنية على البيانات لتقليل المخاطر وحماية الأرواح.
 
 ---
 
-## 📈 Key Insights & Analytical Reports
-The SQL analysis generated three critical reports for the executive management:
-1. **Accidents & Impact Summary**: Identified a total of **500 incidents** which resulted in a massive loss of **48,352 production days** (Lost Time Injuries - LTI).
-2. **Root Cause Analysis**: Grouped and ranked accident causes, revealing that **Human Error** (112 incidents) and **PPE Non-Compliance** (75 incidents) are the primary drivers of workplace danger.
-3. **Training Gap Assessment**: Filtered employee safety training logs, discovering that **Defensive Driving** had the highest failure rates among workers, indicating an urgent need for safety training intervention.
+## 🛠️ مشاكل جودة البيانات وعملية التنظيف (Data Cleaning)
+خلال مرحلة استكشاف البيانات الخام، تم اكتشاف عدة تحديات واجهت جودة البيانات وتم حلها بنجاح باستخدام أكواد SQL متقدمة وذكية:
+* **عدم تناسق النصوص وحالة الأحرف (Case Sensitivity)**: تم توحيد أسماء الأقسام والأسباب الجذرية (مثل دمج قسم 'ops' مع 'Operations'، وتوحيد الحالات المتكررة لعدم الالتزام بمهمات الوقاية PPE) باستخدام شروط `CASE WHEN` ودوال معالجة النصوص البرمجية (`UPPER`, `LEFT`, `SUBSTRING`) لجعل الحرف الأول كبيراً واحترافياً.
+* **معالجة القيم المفقودة (NULLs & N/As)**: تم تحويل جميع الخلايا الفارغة والقيم غير المتاحة إلى تصنيف موحد باسم `'Unknown'` (غير معروف) لحماية سلامة قاعدة البيانات وضمان دقة التقارير والرسومات البيانية لاحقاً.
+* **التصفية الذكية**: تم استخدام دالة `LOWER()` لتوحيد النصوص داخل الفلاتر لضمان اصطياد وجمع كافة سجلات الموظفين الراسبين في تدريبات السلامة بشكل دقيق بنسبة 100%.
 
 ---
 
-## 🤖 AI Collaboration
-This project was successfully built and optimized through a collaborative process between myself and an **AI Assistant (Gemini)**. The AI collaborated in:
-* Architectural planning of the data cleaning workflow.
-* Writing and debugging efficient, standard-compliant SQL logic (`CASE WHEN`, `SUBSTRING` capitalization techniques, and `GROUP BY` aggregates).
-* Establishing a proper data pipeline roadmap from SQL exploration to documenting insights.
+## 📈 أهم الرؤى والتقارير المستخرجة للإدارة
+أسفر التحليل عبر لغة SQL عن استخراج 3 تقارير استراتيجية وإرسالها للإدارة العليا:
+1. **ملخص الحوادث وحجم الخسائر البشرية والمادية**: تم رصد إجمالي **500 حادثة** مأساوية في المنشأة، تسببت في خسارة ضخمة بلغت **48,352 يوم عمل ضائع** (Lost Time Injuries - LTI)، وهو ما يؤثر مباشرة على الإنتاجية.
+2. **تحليل الأسباب الجذرية (Root Cause Analysis)**: كشف التقرير المنظم أن **الخطأ البشري** (112 حادثة) ويليه **عدم الالتزام بمهمات الوقاية الشخصية PPE** (75 حادثة) هما المحركان الأساسيان للمخاطر داخل المنشأة.
+3. **تقييم ثغرات التدريب (Training Gap Assessment)**: كشفت تصفية سجلات التدريب أن دورة **القيادة الدفاعية (Defensive Driving)** سجلت أعلى نسب رسوب بين العمال، مما يوضح ثغرة أمنية تستدعي التدخل الفوري وتكثيف دورات التوعية.
 
 ---
 
-## 👨‍💻 How to Run the Queries
-1. Import the raw HSE training and incident datasets into your SQL Server instance.
-2. Execute the queries inside the `HSE_Safety_Analysis.sql` file to clean the data and reproduce the management reports.
+## 🤖 الاستعانة بالذكاء الاصطناعي (AI Collaboration)
+تم بناء وتطوير هذا المشروع بنجاح من خلال عملية عمل مشتركة وتفاعلية بيني كمحلل بيانات وبين **مساعد الذكاء الاصطناعي (Gemini)** كزميل عمل رقمي (AI Collaborator)، حيث ساهم الذكاء الاصطناعي في:
+* التخطيط الهيكلي والمنطقي لخطوات تنظيف البيانات.
+* كتابة وحل أخطاء الـ Syntax الخاصة بأكواد الـ SQL المتقدمة (مثل شروط الـ CASE WHEN المعقدة وتطبيقات الـ GROUP BY للدوال التجميعية).
+* صياغة تقرير الأخطاء وتحديد خريطة الطريق لتحويل البيانات إلى مخرجات ذات قيمة تجارية تهم أصحاب القرار.
+
+---
+
+## 👨‍💻 كيف تقوم بتشغيل الأكواد؟
+1. قم برفع ملفات البيانات الخام الخاصة بالحوادث والتدريبات على برنامج SQL Server الخاص بك.
+2. قم بفتح وتشغيل الأكواد الموجودة في ملف `HSE_Safety_Analysis.sql` لتنظيف البيانات وإعادة استخراج التقارير الإدارية الثلاثة المذكورة في الأعلى بنجاح.
+
